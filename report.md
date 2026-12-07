@@ -1,35 +1,36 @@
-# HMS Medico findings
+# HMS Medico | Verified findings
 
-Chrome testing in Student Lab on 7 December 2026 confirmed 13 functional bugs using synthetic records. Each finding reproduced in two completed comparisons.
+**13 functional bugs** — 3 High, 9 Medium, 1 Low
 
 ## High severity
 
-**HMS-01** Billing saved quantities of two and three but charged one unit per line. Both invoices and patient charts showed ₹15.20 instead of ₹31.75, understating each charge by ₹16.55.
+### HMS-01 · Billing
+**₹16.55 undercharge per invoice**  
+Billing charged one unit per line despite quantities of two and three. Both invoices showed **₹15.20 instead of ₹31.75**.
 
-**HMS-02** Saving a brand edit from an older pharmacy tab silently reduced stock from seven units to five, reversing a confirmed receipt. Fresh edits preserved seven.
+### HMS-02 · Pharmacy
+**Stock fell from 7 to 5**  
+Saving a brand change from an older tab reversed a confirmed stock increase. Fresh edits preserved seven units.
 
-**HMS-03** Billing rejected exact payments of ₹0.20 and ₹0.40 as excessive. Both invoices remained partially paid. A ₹0.75 control invoice settled successfully.
+### HMS-03 · Payments
+**Exact balances rejected**  
+The ledger rejected the displayed balances of ₹0.20 and ₹0.40 as overpayments. Both invoices remained partially paid.
 
-## Medium severity
+## Medium and low severity
 
-**HMS-04** After partial payment, the billing list displayed the outstanding balance as the original total.
+Bug ID|Severity|Module|Observed behaviour
+---|---|---|---
+HMS-04|Medium| Billing| After partial payment, Total and Balance both showed the outstanding amount.
+HMS-05|Medium| Overview| Past visits filled all five upcoming slots despite future bookings.
+HMS-06|Medium| Appointments| Zero-minute visits remained Scheduled after refresh.
+HMS-07|Medium| Patients| Registration accepted birth dates in 2099.
+HMS-08|Medium| Patients| Required phone fields accepted text without digits.
+HMS-09|Medium| Overview| Patient and staff counts were swapped. Registering a patient increased the staff count.
+HMS-10|Medium| Pharmacy| Two unmatched searches each returned 48 unrelated low-stock rows.
+HMS-11|Medium| Visit history| Saved follow-ups preceded visits by one day.
+HMS-12|Medium| Medical records| The picker missed two patients available through their charts.
+HMS-13|Low| Pagination| Patients started on Page 0. Appointments started on Page 1.
 
-**HMS-05** Historical visits occupied all five upcoming appointment slots despite future bookings.
+## Conclusion
 
-**HMS-06** Appointments starting and ending at noon persisted as Scheduled.
-
-**HMS-07** Registration accepted birth dates in 2099.
-
-**HMS-08** Required phone fields accepted text without digits.
-
-**HMS-09** Registering a patient increased the dashboard’s staff count. Patient and staff totals were reversed.
-
-**HMS-10** Two unmatched medication searches each returned 48 unrelated low-stock rows.
-
-**HMS-11** Visit history retained follow-ups dated before their encounters.
-
-**HMS-12** The medical record picker missed two patients available through their charts.
-
-## Low severity
-
-**HMS-13** Patients started at Page 0 while Appointments started at Page 1.
+Billing and pharmacy need attention first. Two test invoices understated charges by **₹33.10** in total. Routine brand edits reversed confirmed stock receipts, and exact payments failed to settle two other invoices.
